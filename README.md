@@ -55,10 +55,13 @@ void loop() {
 PWM (Pulse Width Modulation) switches a signal rapidly between ON and OFF. The duty cycle is the percentage of each period for which the signal is ON.
 
 analogWrite() accepts values from 0 to 255 and produces a PWM signal of about 490 Hz on pin D9. This signal switches the transistor, which switches the motor's external 5 V supply. A higher duty cycle gives the motor a higher average voltage, so it spins faster.
-PWM value	|Duty cycle	Approx.| average voltage|	Fan state
-0	                 0%	                0 V	        OFF
-150	              58.8%	           2.94 V	       Medium
-255	              100%	              5 V	      Full speed
+
+| Temperature | PWM | Fan |
+|---|---|---|
+| Below 25 °C | 0 | OFF |
+| 25 to below 35 °C | 150 | Medium |
+| 35 °C and above | 255 | Full |
+
 The voltages ignore the small drop across the transistor. The flyback diode protects the transistor from the voltage spike produced by the motor coil when it is switched off.
 
 ## Circuit
